@@ -12,13 +12,22 @@ export const site = {
   headline:
     "Syahwa Wahyu | Portofolio ",
   intro:
-    "Saya Syahwa Wahyu, mahasiswa S1 Informatika di Institut Teknologi Sains dan Kesehatan RS dr Soepraoen Malang yang mengerjakan sistem pelaporan, platform, dan aplikasi kasir dengan Laravel dan PostgreSQL.",
+    "Saya Syahwa Wahyu, mahasiswa program studi Software Engineer di Institut Teknologi Sains dan Kesehatan RS dr Soepraoen Malang yang mengerjakan sistem pelaporan, platform, dan aplikasi kasir dengan Laravel dan PostgreSQL.",
   links: {
     github: "https://github.com/swaa-dot",
-    linkedin: "https://www.linkedin.com/in/syahwa-wahyu-a81616330/?isSelfProfile=true",
+    linkedin: "https://www.linkedin.com/in/syahwa-wahyu-a81616330/",
+    instagram: "https://www.instagram.com/syahwe33/",
+    scholar: "https://scholar.google.com/citations?hl=id&user=gyEztYUAAAAJ",
     whatsapp: "https://wa.me/6281231973100",
   },
 };
+
+// Tautan yang tampil di section Kontak, berurutan.
+export const contactLinks = [
+  { key: "linkedin", label: "LinkedIn" },
+  { key: "instagram", label: "Instagram" },
+  { key: "scholar", label: "Google Scholar" },
+];
 
 export const navLinks = [
   { href: "#tentang", label: "Tentang" },
@@ -38,6 +47,14 @@ export const about = {
     { label: "Frontend", value: "Blade, Tailwind CSS, Alpine.js, Vite" },
     { label: "Mobile", value: "Flutter" },
     { label: "Bahasa", value: "Indonesia, English A2 - Elementary" },
+  ],
+  // Angka yang ditampilkan sebagai "konstanta" dengan animasi hitung naik.
+  constants: [
+    { symbol: "IPK", value: 3.8, decimals: 1, unit: "/ 4.0", label: "Indeks prestasi kumulatif" },
+    // Nilai "n" diisi otomatis dari jumlah proyek di About.js.
+    { symbol: "n", value: 0, decimals: 0, unit: "proyek", label: "Proyek yang ditulis dengan STAR" },
+    { symbol: "Δt", value: 6, decimals: 0, unit: "bulan", label: "Magang di Kreasi Bali Sasmita" },
+    { symbol: "t₀", value: 2023, decimals: 0, unit: "", label: "Mulai kuliah Software Engineer" },
   ],
 };
 
@@ -115,6 +132,58 @@ export const projects = [
         "Alur DP, pelunasan, dan edit pesanan sudah tertangani dalam satu aplikasi, dan struk mobile mengikuti tampilan struk web. Pencetakan thermal masih dalam pengerjaan. [Tambahkan hasil terukur jika sudah dipakai di outlet.]",
     },
   },
+  {
+    slug: "kos-teduh",
+    title: "Kos Teduh",
+    status: "Selesai",
+    kind: "Jurnal",
+    summary:
+      "Landing page sewa kos dengan kalkulator biaya yang langsung membuat pesan WhatsApp.",
+    stack: ["Next.js", "React", "JavaScript", "CSS", "JSON-LD"],
+    links: {
+      live: "https://kos-template-nu.vercel.app",
+      repo: "https://github.com/swaa-dot/kos-teduh",
+    },
+    star: {
+      situation:
+        "Calon penghuni kos biasanya bertanya harga, fasilitas, dan ketersediaan kamar satu per satu lewat chat, sehingga pemilik kos menjawab pertanyaan yang sama berulang kali. [Sesuaikan dengan konteks asli proyek.]",
+      task:
+        "Membuat landing page yang cepat dan mudah diubah, yang menampilkan kamar dan harga serta mengarahkan calon penghuni langsung ke WhatsApp dengan pesan yang sudah terisi.",
+      action: [
+        "Membangun situs dengan Next.js App Router tanpa library UI tambahan; semua section adalah Server Component.",
+        "Membuat kalkulator biaya sewa (tipe kamar, lama sewa, potongan, deposit) yang menyusun pesan WhatsApp otomatis.",
+        "Menambahkan tombol pesan di tiap kartu kamar dan tombol WhatsApp mengambang di layar mobile.",
+        "Menyusun FAQ dengan elemen details bawaan HTML, tanpa JavaScript.",
+        "Menambahkan data terstruktur JSON-LD LodgingBusiness untuk SEO lokal, dan memusatkan semua konten di satu file data.",
+      ],
+      result:
+        "Situs sudah online di Vercel. Hanya menu mobile dan kalkulator yang memakai JavaScript klien, tanpa gambar atau script pihak ketiga. [Tambahkan angka, misalnya skor Lighthouse atau jumlah pesan masuk.]",
+    },
+  },
+  {
+    slug: "simple-web-weather",
+    title: "Web Cuaca",
+    status: "Selesai",
+    kind: "Jurnal",
+    summary:
+      "Aplikasi cuaca berbasis OpenWeatherMap dengan pencarian kota dan deteksi lokasi otomatis.",
+    stack: ["HTML", "CSS", "JavaScript", "OpenWeatherMap API", "Geolocation API"],
+    links: { live: "", repo: "https://github.com/swaa-dot/simple-web-weather" },
+    star: {
+      situation:
+        "Butuh aplikasi web ringan untuk melihat cuaca terkini, baik untuk lokasi sendiri maupun kota lain, tanpa framework. [Sesuaikan dengan konteks asli proyek.]",
+      task:
+        "Menghubungkan Geocoding API dan Current Weather API dari OpenWeatherMap ke antarmuka yang responsif.",
+      action: [
+        "Membuat pencarian berdasarkan nama kota lewat Geocoding API, dengan pilihan lokasi ketika ada beberapa hasil.",
+        "Menambahkan deteksi lokasi otomatis memakai Geolocation API browser.",
+        "Menampilkan suhu dalam Celsius, kelembapan, kecepatan angin, koordinat, dan ikon yang sesuai kode cuaca.",
+        "Menangani status memuat dan pesan galat, serta menyusun tampilan responsif dengan CSS murni.",
+      ],
+      result:
+        "Pengguna bisa melihat cuaca dari nama kota atau posisinya sendiri dalam satu halaman statis tanpa dependensi. [Tambahkan hasil terukur jika ada.]",
+    },
+  },
 ];
 
 export const skills = [
@@ -139,9 +208,20 @@ export const experience = [
 
 export const education = [
   {
-    role: "S1 Informatika",
+    role: "Program Studi Software Engineer",
     org: "Institut Teknologi Sains dan Kesehatan RS dr Soepraoen Malang",
-    period: "2023 sampai 2027",
+    period: "2023 sampai sekarang",
     points: ["IPK: 3.8/4.0", "Organisasi: Himpunan Mahasiswa Informatika sebagai anggota divisi PDD"],
   },
+];
+
+// Playlist pemutar musik.
+// - Lagu dengan `synth` disintesis langsung di browser (lib/synth.js): bebas hak cipta, tanpa file.
+// - Untuk menambah lagu sendiri, taruh file di public/music/ lalu tambahkan
+//   { title: "Judul", artist: "Nama", src: "/music/nama-file.mp3", license: "CC0" }.
+//   Pakai hanya lagu berlisensi CC0 / domain publik, atau yang izinnya kamu punya.
+export const music = [
+  { title: "Orbit", artist: "SW/LAB synth", synth: "orbit", license: "Generatif · bebas hak cipta", note: "ambient · 68 bpm" },
+  { title: "Resonansi", artist: "SW/LAB synth", synth: "resonansi", license: "Generatif · bebas hak cipta", note: "lo-fi · 82 bpm" },
+  { title: "Entropi", artist: "SW/LAB synth", synth: "entropi", license: "Generatif · bebas hak cipta", note: "drone · 96 bpm" },
 ];

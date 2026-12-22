@@ -1,18 +1,19 @@
-import { Bricolage_Grotesque, Public_Sans } from "next/font/google";
-import Navbar from "@/components/Navbar";
-import { site, navLinks } from "@/data/site";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import Loader from "@/components/Loader";
+import Cursor from "@/components/Cursor";
+import Hud from "@/components/Hud";
+import MusicPlayer from "@/components/MusicPlayer";
+import { site, navLinks, music } from "@/data/site";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
+const sans = Geist({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-mono" });
+const serif = Instrument_Serif({
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-bricolage",
-});
-
-const body = Public_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-public",
+  variable: "--font-serif",
 });
 
 export const metadata = {
@@ -29,13 +30,19 @@ export const metadata = {
   },
 };
 
+export const viewport = { themeColor: "#0a0b0d" };
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" className={`${display.variable} ${body.variable}`}>
+    <html lang="id" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
       <body>
         <a href="#utama" className="skip-link">Lompat ke konten</a>
-        <Navbar name={site.name} links={navLinks} />
+        <Loader />
+        <Cursor />
+        <Hud links={navLinks} />
         {children}
+        <MusicPlayer tracks={music} />
+        <div className="grain" aria-hidden="true" />
       </body>
     </html>
   );
