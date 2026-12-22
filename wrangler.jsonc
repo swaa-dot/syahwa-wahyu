@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Harus sama dengan nama Worker/proyek di dashboard Cloudflare.
+  "name": "syahwa-wahyu",
+  "compatibility_date": "2026-12-17",
+  // Hanya aset statis hasil `next build` (output: "export"), tanpa kode server.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
