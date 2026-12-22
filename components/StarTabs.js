@@ -3,25 +3,24 @@
 import { useId, useState } from "react";
 
 const TABS = [
-  { key: "situation", label: "Situation" },
-  { key: "task", label: "Task" },
-  { key: "action", label: "Action" },
-  { key: "result", label: "Result" },
+  { key: "situation", label: "Situation", short: "S" },
+  { key: "task", label: "Task", short: "T" },
+  { key: "action", label: "Action", short: "A" },
+  { key: "result", label: "Result", short: "R" },
 ];
 
 export default function StarTabs({ star }) {
-  const [active, setActive] = useState("situation");
+  const [active, setActive] = useState(0);
   const uid = useId();
 
   function onKeyDown(e) {
-    const keys = TABS.map((t) => t.key);
-    const i = keys.indexOf(active);
+    const n = TABS.length;
     let next = null;
-    if (e.key === "ArrowRight") next = keys[(i + 1) % keys.length];
-    if (e.key === "ArrowLeft") next = keys[(i - 1 + keys.length) % keys.length];
-    if (e.key === "Home") next = keys[0];
-    if (e.key === "End") next = keys[keys.length - 1];
-    if (next) {
+    if (e.key === "ArrowRight") next = (active + 1) % n;
+    if (e.key === "ArrowLeft") next = (active - 1 + n) % n;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = n - 1;
+    if (next !== null) {
       e.preventDefault();
       setActive(next);
       document.getElementById(`${uid}-tab-${next}`)?.focus();
@@ -29,40 +28,44 @@ export default function StarTabs({ star }) {
   }
 
   return (
-    <div className="star">
+    <div className="star" style={{ "--active": active }}>
       <div role="tablist" aria-label="Penjelasan STAR" className="star__tabs" onKeyDown={onKeyDown}>
-        {TABS.map((t) => (
+        <span className="star__pill" aria-hidden="true" />
+        {TABS.map((t, i) => (
           <button
             key={t.key}
             role="tab"
             type="button"
-            id={`${uid}-tab-${t.key}`}
-            aria-selected={active === t.key}
-            aria-controls={`${uid}-panel-${t.key}`}
-            tabIndex={active === t.key ? 0 : -1}
+            id={`${uid}-tab-${i}`}
+            aria-selected={active === i}
+            aria-controls={`${uid}-panel-${i}`}
+            tabIndex={active === i ? 0 : -1}
             className="star__tab"
-            onClick={() => setActive(t.key)}
+            onClick={() => setActive(i)}
           >
-            {t.label}
+            <span className="star__short serif-i" aria-hidden="true">{t.short}</span>
+            <span className="star__label mono">{t.label}</span>
           </button>
         ))}
       </div>
 
-      {TABS.map((t) => (
+      {TABS.map((t, i) => (
         <div
           key={t.key}
           role="tabpanel"
-          id={`${uid}-panel-${t.key}`}
-          aria-labelledby={`${uid}-tab-${t.key}`}
-          hidden={active !== t.key}
+          id={`${uid}-panel-${i}`}
+          aria-labelledby={`${uid}-tab-${i}`}
+          hidden={active !== i}
           className="star__panel"
         >
           {Array.isArray(star[t.key]) ? (
-            <ul>
-              {star[t.key].map((line, i) => (
-                <li key={i}>{line}</li>
+            <ol>
+              {star[t.key].map((line, j) => (
+                <li key={j} style={{ "--i": j }}>
+                  {line}
+                </li>
               ))}
-            </ul>
+            </ol>
           ) : (
             <p>{star[t.key]}</p>
           )}
