@@ -2,11 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-// Sandbox fisika kecil: tiap keahlian adalah benda bulat bermassa (m ∝ r²)
-// dengan gravitasi, tumbukan elastis sebagian, dan bisa diseret lalu dilempar.
-// Panel kontrolnya bergaya neumorphic: kenop arah gravitasi, saklar, dan tombol.
+// Small physics toy: each skill is a ball whose mass grows with its size. Balls fall,
+// bounce, and can be dragged and thrown. The panel controls gravity and sets off a blast.
 
-const GROUP_COLORS = ["#4d7cff", "#ece8e1", "#ff6a3d", "#9aa0a8", "#b48cff"];
+const GROUP_COLORS = ["#ff3d3d", "#ffd21e", "#5fd4ff", "#3fd68f"];
 const G = 2200; // px/s²
 const WALL_E = 0.55;
 const BODY_E = 0.7;
@@ -19,8 +18,7 @@ export default function ParticleLab({ skills }) {
   const [gravity, setGravity] = useState(true);
   const [angle, setAngle] = useState(90);
   const [focus, setFocus] = useState(-1);
-  const [energy, setEnergy] = useState(0);
-  const energyRef = useRef(null);
+  const [boom, setBoom] = useState(0);
 
   const items = skills.flatMap((g, gi) => g.items.map((name) => ({ name, group: g.group, gi })));
 
@@ -48,7 +46,7 @@ export default function ParticleLab({ skills }) {
 
     const small = el.clientWidth < 600;
     bodies.current = nodes.current.map((n) => {
-      const r = small ? Math.max(n.offsetWidth / 2 + 4, 27) : Math.max(n.offsetWidth / 2 + 14, 36);
+      const r = small ? Math.max(n.offsetWidth / 2 + 2, 27) : Math.max(n.offsetWidth / 2 + 10, 38);
       n.style.width = n.style.height = `${r * 2}px`;
       return { x: 0, y: 0, vx: 0, vy: 0, r, m: r * r, drag: false };
     });
@@ -116,13 +114,10 @@ export default function ParticleLab({ skills }) {
     }
 
     function draw() {
-      let ke = 0;
       bodies.current.forEach((b, i) => {
         const n = nodes.current[i];
         if (n) n.style.transform = `translate3d(${b.x - b.r}px, ${b.y - b.r}px, 0)`;
-        ke += 0.5 * b.m * (b.vx * b.vx + b.vy * b.vy);
       });
-      if (energyRef.current) energyRef.current.textContent = (ke / 1e9).toFixed(2);
     }
 
     if (reduce) for (let i = 0; i < 1500; i++) step(1 / 120);
@@ -157,7 +152,7 @@ export default function ParticleLab({ skills }) {
     };
   }, [scatter]);
 
-  // Seret dan lempar
+  // Drag and throw
   function onPointerDown(e, i) {
     const b = bodies.current[i];
     if (!b) return;
@@ -211,10 +206,10 @@ export default function ParticleLab({ skills }) {
       b.vx += (dx / d) * f;
       b.vy += (dy / d) * f - 900;
     }
-    setEnergy((n) => n + 1);
+    setBoom((n) => n + 1);
   }
 
-  // Kenop arah gravitasi
+  // Gravity direction dial
   const knob = useRef(null);
   function knobDown(e) {
     e.preventDefault();
@@ -242,107 +237,71 @@ export default function ParticleLab({ skills }) {
     if (e.key === "Home") setAngle(90);
   }
 
-  const dirLabel = ["→ kanan", "↘", "↓ bawah", "↙", "← kiri", "↖", "↑ atas", "↗"][Math.round(angle / 45) % 8];
+  const dirLabel = ["right", "down right", "down", "down left", "left", "up left", "up", "up right"][Math.round(angle / 45) % 8];
 
   return (
-    <div className="lab">
-      <div className="lab__stage" ref={box}>
-        <ul className="lab__bodies" aria-label="Daftar keahlian">
+    <div className="lab" data-reveal>
+      <div className="lab__stage frame" ref={box}>
+        <ul aria-label="Skills">
           {items.map((it, i) => (
             <li
               key={it.name}
-              ref={(n) => (nodes.current[i] = n)}
-              className={`ball ${focus >= 0 && focus !== it.gi ? "ball--dim" : ""} ${focus === it.gi ? "ball--hi" : ""}`}
+              ref={(n) => {
+                nodes.current[i] = n;
+              }}
+              className={`ball ${focus >= 0 && focus !== it.gi ? "ball--dim" : ""}`}
               style={{ "--c": GROUP_COLORS[it.gi % GROUP_COLORS.length] }}
               onPointerDown={(e) => onPointerDown(e, i)}
-              data-cursor="seret"
+              data-cursor="Throw me"
             >
-              <span className="ball__dot" aria-hidden="true" />
-              <span className="ball__name">{it.name}</span>
+              {it.name}
               <span className="sr-only"> ({it.group})</span>
             </li>
           ))}
         </ul>
-        <p className="lab__hint mono" aria-hidden="true">
-          seret &amp; lempar partikel
-        </p>
+        {boom > 0 && (
+          <span className="boom" key={boom} aria-hidden="true">
+            Boom!
+          </span>
+        )}
       </div>
 
-      <div className="panel" aria-label="Panel kontrol simulasi" role="group">
-        <div className="panel__screen mono" aria-live="polite">
-          <div>
-            <span>g</span>
-            <b>{gravity ? "9.81" : "0.00"}</b>
-            <small>m/s²</small>
+      <div className="panel frame" aria-label="Playground controls" role="group">
+        <div className="panel__dial">
+          <div
+            ref={knob}
+            className={`knob ${gravity ? "" : "knob--off"}`}
+            role="slider"
+            tabIndex={0}
+            aria-label="Gravity direction"
+            aria-valuemin={0}
+            aria-valuemax={359}
+            aria-valuenow={angle}
+            aria-valuetext={dirLabel}
+            onPointerDown={knobDown}
+            onKeyDown={knobKey}
+          >
+            <svg viewBox="0 0 100 100" style={{ transform: `rotate(${angle}deg)` }} aria-hidden="true">
+              <path d="M22 40h30V24l32 26-32 26V60H22z" />
+            </svg>
           </div>
-          <div>
-            <span>∠</span>
-            <b>{String(angle).padStart(3, "0")}°</b>
-            <small>{gravity ? dirLabel : "nol-g"}</small>
-          </div>
-          <div aria-hidden="true">
-            <span>Eₖ</span>
-            <b ref={energyRef}>0.00</b>
-            <small>GJ·sim</small>
-          </div>
+          <span>{gravity ? `Falling ${dirLabel}` : "Zero gravity"}</span>
         </div>
 
-        <div className="panel__row">
-          <div className="knob-wrap">
-            <div
-              ref={knob}
-              className={`knob ${gravity ? "" : "knob--off"}`}
-              role="slider"
-              tabIndex={0}
-              aria-label="Arah gravitasi"
-              aria-valuemin={0}
-              aria-valuemax={359}
-              aria-valuenow={angle}
-              aria-valuetext={`${angle} derajat`}
-              onPointerDown={knobDown}
-              onKeyDown={knobKey}
-              data-cursor="putar"
-            >
-              <span className="knob__ticks" aria-hidden="true">
-                {Array.from({ length: 24 }, (_, i) => (
-                  <i key={i} style={{ "--a": `${i * 15}deg` }} />
-                ))}
-              </span>
-              <span className="knob__cap" style={{ transform: `rotate(${angle}deg)` }}>
-                <i />
-              </span>
-            </div>
-            <span className="panel__cap mono">Arah g</span>
-          </div>
-
-          <div className="panel__col">
-            <button
-              type="button"
-              role="switch"
-              aria-checked={gravity}
-              className={`switch ${gravity ? "switch--on" : ""}`}
-              onClick={() => setGravity((g) => !g)}
-            >
-              <span className="switch__track" aria-hidden="true">
-                <span className="switch__thumb" />
-              </span>
-              <span className="mono">Gravitasi</span>
-            </button>
-
-            <button type="button" className="neu-btn" onClick={explode}>
-              <span className="neu-btn__icon" aria-hidden="true">✳</span>
-              <span className="mono">Ledakkan</span>
-              {energy > 0 && <span className="neu-btn__badge mono">×{energy}</span>}
-            </button>
-
-            <button type="button" className="neu-btn" onClick={() => scatter(true)}>
-              <span className="neu-btn__icon" aria-hidden="true">↺</span>
-              <span className="mono">Ulangi</span>
-            </button>
-          </div>
+        <div className="panel__col">
+          <button type="button" role="switch" aria-checked={gravity} className="switch" onClick={() => setGravity((g) => !g)}>
+            Gravity
+            <i aria-hidden="true" />
+          </button>
+          <button type="button" className="btn btn--red" onClick={explode}>
+            Blast
+          </button>
+          <button type="button" className="btn btn--ghost" onClick={() => scatter(true)}>
+            Drop again
+          </button>
         </div>
 
-        <div className="panel__filters" role="group" aria-label="Sorot kelompok">
+        <div className="panel__filters" role="group" aria-label="Highlight a group">
           {skills.map((g, gi) => (
             <button
               type="button"
@@ -354,7 +313,6 @@ export default function ParticleLab({ skills }) {
             >
               <i aria-hidden="true" />
               {g.group}
-              <small className="mono">{g.items.length}</small>
             </button>
           ))}
         </div>

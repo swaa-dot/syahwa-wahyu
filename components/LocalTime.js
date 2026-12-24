@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 export default function LocalTime() {
   const [time, setTime] = useState("--:--:--");
   useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("id-ID", {
+    const fmt = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Jakarta",
       hour: "2-digit",
       minute: "2-digit",

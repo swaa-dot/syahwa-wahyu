@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Angka yang menghitung naik saat pertama kali terlihat.
+// A number that counts up the first time it is seen.
 export default function Counter({ value, decimals = 0, duration = 1600 }) {
   const ref = useRef(null);
   const [shown, setShown] = useState(value);

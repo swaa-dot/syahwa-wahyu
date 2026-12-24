@@ -29,7 +29,7 @@ export default function StarTabs({ star }) {
 
   return (
     <div className="star" style={{ "--active": active }}>
-      <div role="tablist" aria-label="Penjelasan STAR" className="star__tabs" onKeyDown={onKeyDown}>
+      <div role="tablist" aria-label="Project story" className="star__tabs" onKeyDown={onKeyDown}>
         <span className="star__pill" aria-hidden="true" />
         {TABS.map((t, i) => (
           <button
@@ -43,8 +43,8 @@ export default function StarTabs({ star }) {
             className="star__tab"
             onClick={() => setActive(i)}
           >
-            <span className="star__short serif-i" aria-hidden="true">{t.short}</span>
-            <span className="star__label mono">{t.label}</span>
+            <span className="star__short" aria-hidden="true">{t.short}</span>
+            <span className="star__label">{t.label}</span>
           </button>
         ))}
       </div>

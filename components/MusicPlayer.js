@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Pemutar musik mengambang. Mesin audio baru dibuat saat tombol putar ditekan
-// (browser melarang audio berbunyi sebelum ada interaksi pengguna).
-// Kanvasnya adalah osiloskop: menggambar bentuk gelombang sinyal yang sedang diputar.
+// Floating music player. The audio engine is only downloaded and created when play is pressed.
+// The little canvas is an oscilloscope of whatever is playing.
 export default function MusicPlayer({ tracks }) {
   const [playing, setPlaying] = useState(false);
   const [index, setIndex] = useState(0);
@@ -40,7 +39,7 @@ export default function MusicPlayer({ tracks }) {
       await e.play();
       setPlaying(true);
     } catch {
-      setError("Audio tidak bisa diputar di browser ini.");
+      setError("Audio can't play in this browser.");
       setPlaying(false);
     }
   }
@@ -55,7 +54,7 @@ export default function MusicPlayer({ tracks }) {
     }
   }
 
-  // Memilih lagu langsung memutarnya, dengan jeda singkat agar lagu lama memudar dulu.
+  // Picking a track plays it, after a short pause so the old one can fade out.
   function select(i) {
     indexRef.current = i;
     setIndex(i);
@@ -82,7 +81,7 @@ export default function MusicPlayer({ tracks }) {
     []
   );
 
-  // Osiloskop
+  // Oscilloscope: animates only while playing
   useEffect(() => {
     const c = canvas.current;
     if (!c) return;
@@ -95,20 +94,17 @@ export default function MusicPlayer({ tracks }) {
     g.scale(dpr, dpr);
     let raf = 0;
     let data = null;
-    const t0 = performance.now();
 
-    function draw(now) {
+    function draw() {
       g.clearRect(0, 0, W, H);
-      g.lineWidth = 1.4;
-      g.strokeStyle = playing ? "#9fb7ff" : "rgba(236,232,225,0.35)";
-      g.shadowColor = "rgba(77,124,255,0.8)";
-      g.shadowBlur = playing ? 6 : 0;
+      g.lineWidth = 2;
+      g.strokeStyle = playing ? "#1677ff" : "rgba(18,20,43,0.35)";
       g.beginPath();
       const an = engine.current?.analyser;
       if (playing && an) {
         if (!data || data.length !== an.fftSize) data = new Uint8Array(an.fftSize);
         an.getByteTimeDomainData(data);
-        // Cari titik naik melewati nol agar gelombang tampak diam (trigger osiloskop)
+        // Start at a rising zero crossing so the wave looks steady
         let start = 0;
         for (let i = 1; i < data.length / 2; i++) {
           if (data[i - 1] < 128 && data[i] >= 128) {
@@ -124,20 +120,17 @@ export default function MusicPlayer({ tracks }) {
           i ? g.lineTo(x, y) : g.moveTo(x, y);
         }
       } else {
-        const ph = (now - t0) / 900;
-        for (let x = 0; x <= W; x += 2) {
-          const y = H / 2 + Math.sin(x / 7 + ph) * 1.2;
-          x ? g.lineTo(x, y) : g.moveTo(x, y);
-        }
+        g.moveTo(0, H / 2);
+        g.lineTo(W, H / 2);
       }
       g.stroke();
-      raf = requestAnimationFrame(draw);
+      if (playing) raf = requestAnimationFrame(draw);
     }
     raf = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(raf);
   }, [playing]);
 
-  // Tutup panel saat klik di luar atau Esc
+  // Close the panel on outside click, Esc or scrolling away
   useEffect(() => {
     if (!open) return;
     const onDown = (e) => !root.current?.contains(e.target) && setOpen(false);
@@ -157,9 +150,9 @@ export default function MusicPlayer({ tracks }) {
   return (
     <div className={`player ${open ? "player--open" : ""} ${playing ? "player--on" : ""}`} ref={root}>
       <div className="player__panel" id="player-panel" inert={!open} aria-hidden={!open}>
-        <p className="player__head mono">
-          <span>Pita sinyal</span>
-          <span>{tracks.length} lagu</span>
+        <p className="player__head">
+          <span>Soundtrack</span>
+          <span>{tracks.length} tracks</span>
         </p>
         <ol className="player__list">
           {tracks.map((t, i) => (
@@ -170,10 +163,9 @@ export default function MusicPlayer({ tracks }) {
                 aria-current={i === index ? "true" : undefined}
                 onClick={() => select(i)}
               >
-                <span className="ptrack__no mono">{String(i + 1).padStart(2, "0")}</span>
                 <span className="ptrack__meta">
                   <span className="ptrack__title">{t.title}</span>
-                  <span className="ptrack__sub mono">{t.note || t.artist}</span>
+                  <span className="ptrack__sub">{t.note || t.artist}</span>
                 </span>
                 <span className="ptrack__eq" aria-hidden="true">
                   <i />
@@ -198,8 +190,8 @@ export default function MusicPlayer({ tracks }) {
           />
         </label>
 
-        <p className="player__license mono">
-          {track.artist} · {track.license}
+        <p className="player__license">
+          {track.artist}. {track.license}.
         </p>
       </div>
 
@@ -208,8 +200,7 @@ export default function MusicPlayer({ tracks }) {
           type="button"
           className="player__play"
           onClick={toggle}
-          aria-label={playing ? `Jeda ${track.title}` : `Putar ${track.title}`}
-          data-magnetic="0.25"
+          aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             {playing ? (
@@ -224,10 +215,10 @@ export default function MusicPlayer({ tracks }) {
 
         <div className="player__now" aria-live="polite">
           <span className="player__title">{track.title}</span>
-          <span className="player__sub mono">{error || (playing ? "sedang diputar" : "musik · klik putar")}</span>
+          <span className="player__sub">{error || (playing ? "Now playing" : "Press play")}</span>
         </div>
 
-        <button type="button" className="player__skip" onClick={() => go(1)} aria-label="Lagu berikutnya">
+        <button type="button" className="player__skip" onClick={() => go(1)} aria-label="Next track">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 6l8 6-8 6zM16 6h2v12h-2z" />
           </svg>
@@ -239,7 +230,7 @@ export default function MusicPlayer({ tracks }) {
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls="player-panel"
-          aria-label="Daftar lagu dan volume"
+          aria-label="Track list and volume"
         >
           <i />
           <i />

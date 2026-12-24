@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
-      <main id="utama">
+      <main id="main">
         <Hero />
         <About />
         <Projects />
