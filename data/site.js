@@ -1,28 +1,23 @@
-// Semua teks portofolio ada di file ini.
-// Cari tanda "[" untuk menemukan bagian yang masih placeholder dan perlu kamu isi.
+// All portfolio copy lives in this file.
+// This site is public: keep phone numbers, private email addresses, grades,
+// client names under NDA and credentials out of here.
 
 export const site = {
   name: "Syahwa Wahyu",
   role: "Software Engineer",
   title: "Syahwa Wahyu | Software Engineer",
   description:
-    "Portofolio Syahwa Wahyu, software engineer yang membangun aplikasi Laravel dan PostgreSQL dengan antarmuka yang cepat dan responsif.",
-  url: "https://namadomainkamu.com",
-  email: "syahwawahyus@gmail.com",
-  headline:
-    "Syahwa Wahyu | Portofolio ",
+    "Portfolio of Syahwa Wahyu, a software engineer building Laravel and PostgreSQL applications with fast, responsive interfaces.",
   intro:
-    "Saya Syahwa Wahyu, mahasiswa program studi Software Engineer di Institut Teknologi Sains dan Kesehatan RS dr Soepraoen Malang yang mengerjakan sistem pelaporan, platform, dan aplikasi kasir dengan Laravel dan PostgreSQL.",
+    "I'm a Software Engineering student in Malang, Indonesia. I build reporting systems, platforms and point-of-sale apps with Laravel and PostgreSQL.",
   links: {
-    github: "https://github.com/swaa-dot",
     linkedin: "https://www.linkedin.com/in/syahwa-wahyu-a81616330/",
     instagram: "https://www.instagram.com/syahwe33/",
-    scholar: "https://scholar.google.com/citations?hl=id&user=gyEztYUAAAAJ",
-    whatsapp: "https://wa.me/6281231973100",
+    scholar: "https://scholar.google.com/citations?hl=en&user=gyEztYUAAAAJ",
   },
 };
 
-// Tautan yang tampil di section Kontak, berurutan.
+// Links shown in the Contact section, in order.
 export const contactLinks = [
   { key: "linkedin", label: "LinkedIn" },
   { key: "instagram", label: "Instagram" },
@@ -30,115 +25,106 @@ export const contactLinks = [
 ];
 
 export const navLinks = [
-  { href: "#tentang", label: "Tentang" },
-  { href: "#proyek", label: "Proyek" },
-  { href: "#keahlian", label: "Keahlian" },
-  { href: "#pengalaman", label: "Pengalaman" },
-  { href: "#kontak", label: "Kontak" },
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#experience", label: "Experience" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export const about = {
   paragraphs: [
-    "Saya mengerjakan sisi backend dan frontend dalam satu alur: dari rancangan database di PostgreSQL, endpoint API, sampai tampilan yang dirender dengan Blade, Tailwind CSS, dan Alpine.js.",
-    "Saya suka pekerjaan yang hasilnya langsung dipakai orang, misalnya dasbor untuk memantau mitra, ekspor laporan, atau struk kasir. Saya terbiasa menulis test dan koleksi Postman supaya fitur mudah diverifikasi.",
+    "I work on the backend and the frontend as one flow: from the PostgreSQL schema, to the API endpoints, to the screens rendered with Blade, Tailwind CSS and Alpine.js.",
+    "I like work that people use right away, such as a dashboard for tracking partners, a report export or a cashier receipt. I write tests and Postman collections so every feature is easy to verify.",
   ],
   facts: [
-    { label: "Fokus", value: "Next.js dan PostgreSQL" },
+    { label: "Focus", value: "Next.js and PostgreSQL" },
     { label: "Frontend", value: "Blade, Tailwind CSS, Alpine.js, Vite" },
     { label: "Mobile", value: "Flutter" },
-    { label: "Bahasa", value: "Indonesia, English A2 - Elementary" },
+    { label: "Languages", value: "Indonesian, English (A2, elementary)" },
   ],
-  // Angka yang ditampilkan sebagai "konstanta" dengan animasi hitung naik.
-  constants: [
-    { symbol: "IPK", value: 3.8, decimals: 1, unit: "/ 4.0", label: "Indeks prestasi kumulatif" },
-    // Nilai "n" diisi otomatis dari jumlah proyek di About.js.
-    { symbol: "n", value: 0, decimals: 0, unit: "proyek", label: "Proyek yang ditulis dengan STAR" },
-    { symbol: "Δt", value: 6, decimals: 0, unit: "bulan", label: "Magang di Kreasi Bali Sasmita" },
-    { symbol: "t₀", value: 2023, decimals: 0, unit: "", label: "Mulai kuliah Software Engineer" },
+  // Numbers that count up on scroll. The project count is filled in by About.js.
+  stats: [
+    { key: "projects", value: 0, unit: "", label: "Projects written up below" },
+    { key: "months", value: 6, unit: "months", label: "Internship at Kreasi Bali Sasmita" },
+    { key: "since", value: 2023, unit: "", label: "Started studying software engineering" },
   ],
 };
 
-// Setiap proyek ditulis dengan pendekatan STAR:
-// situation = konteks masalah, task = tanggung jawabmu,
-// action = langkah yang kamu ambil (daftar), result = dampak terukur.
+// Each project follows STAR:
+// situation = the context, task = my responsibility,
+// action = the steps I took (a list), result = the outcome.
 export const projects = [
   {
     slug: "blue-cycle-gas",
     title: "Blue Cycle Gas",
-    status: "Selesai",
-    summary:
-      "Sistem pelaporan keberlanjutan dengan dasbor mitra dan ekspor laporan PDF.",
+    status: "Completed",
+    summary: "A sustainability reporting system with a partner dashboard and PDF report exports.",
     stack: ["Laravel", "PostgreSQL", "Sanctum", "Blade", "Tailwind CSS", "Alpine.js"],
     links: { live: "", repo: "" },
     star: {
       situation:
-        "Data keberlanjutan dari para mitra perlu dikumpulkan dan disajikan sebagai laporan, sementara pemantauan mitra dan status pesanan membutuhkan dasbor yang mudah dibaca. [Sesuaikan dengan konteks asli proyek.]",
-      task:
-        "Membangun API dan dasbor mitra, mengamankan autentikasi, serta menyediakan ekspor laporan yang bisa diuji.",
+        "Sustainability data from partners had to be collected and presented as reports, while tracking partners and order status called for a dashboard that is easy to read.",
+      task: "Build the API and partner dashboard, secure authentication, and provide report exports that can be tested.",
       action: [
-        "Menyelesaikan kompatibilitas Laravel Sanctum dengan primary key UUID lewat model token kustom dan trait HasUuidApiTokens.",
-        "Membuat endpoint pengaturan admin (profil dan ganti password) dengan trait ApiResponse agar format respons seragam.",
-        "Membangun tabel mitra dengan paginasi, sortir, dan filter memakai komponen Blade x-filter-select yang bisa dipakai ulang.",
-        "Menambahkan badge status pesanan berlabel bahasa Indonesia dan modal Lihat Semua dengan filter di sisi klien.",
-        "Menyusun koleksi Postman untuk endpoint ekspor dan memperbaiki perbedaan SQLite dan PostgreSQL di feature test.",
+        "Made Laravel Sanctum work with UUID primary keys through a custom token model.",
+        "Built the admin settings endpoints for profile and password changes, with one consistent response format.",
+        "Built a partner table with pagination, sorting and filters from reusable Blade components.",
+        "Added order status badges and a View All modal with client-side filters.",
+        "Put together a Postman collection for the export endpoints and fixed SQLite and PostgreSQL differences in the feature tests.",
       ],
       result:
-        "Autentikasi berbasis UUID berjalan stabil, dasbor mitra dapat difilter dan diurutkan, dan endpoint ekspor punya test yang bisa dijalankan ulang.",
+        "UUID-based authentication runs reliably, the partner dashboard can be filtered and sorted, and the export endpoints have repeatable tests.",
     },
   },
   {
     slug: "ecosky",
     title: "EcoSky",
-    status: "Selesai",
-    summary:
-      "Platform ekonomi sirkular untuk pengelolaan minyak jelantah dan kemitraan hospitality di Bali.",
+    status: "Completed",
+    summary: "A circular economy platform for used cooking oil and hospitality partnerships in Bali.",
     stack: ["Laravel", "PostgreSQL", "dompdf", "Excel export", "WhatsApp Cloud API", "Alpine.js"],
     links: { live: "", repo: "" },
     star: {
       situation:
-        "Platform membutuhkan laporan ESG dan karbon untuk mitra hospitality, serta jalur kontak yang cepat bagi calon mitra. [Sesuaikan dengan konteks asli proyek.]",
-      task:
-        "Membangun modul laporan dengan data master, menyediakan ekspor PDF dan Excel, dan menghubungkan CTA situs ke WhatsApp Business.",
+        "The platform needed ESG and carbon reports for its hospitality partners, plus a quick way for prospective partners to get in touch.",
+      task: "Build the reporting module and its master data, provide PDF and Excel exports, and connect the site's call to action to WhatsApp Business.",
       action: [
-        "Membangun modul Reports Engine beserta endpoint Master Data API.",
-        "Membuat ekspor laporan ESG dan karbon dalam PDF (dompdf) dan Excel (maatwebsite/excel).",
-        "Mengintegrasikan WhatsApp Business Cloud API untuk alur CTA, dengan tombol WhatsApp mengambang berbasis Blade dan Alpine.js.",
-        "Memperbaiki data terstruktur JSON-LD untuk SEO dan merapikan logika statistik bersama di controller.",
+        "Built the reports module together with its master data API.",
+        "Created ESG and carbon report exports in PDF (dompdf) and Excel (maatwebsite/excel).",
+        "Integrated the WhatsApp Business Cloud API into the call-to-action flow, with a floating button made in Blade and Alpine.js.",
+        "Fixed the JSON-LD structured data for SEO and tidied up shared statistics logic in the controllers.",
       ],
       result:
-        "Mitra bisa mengunduh laporan ESG dan karbon dalam dua format, dan calon mitra bisa menghubungi tim lewat satu klik.",
+        "Partners can download ESG and carbon reports in two formats, and prospective partners can reach the team in one click.",
     },
   },
   {
     slug: "pos-kasir",
-    title: "Sistem kasir POS",
-    status: "Sedang dikerjakan",
-    summary:
-      "Aplikasi kasir Laravel dan Flutter dengan alur uang muka (DP), pelunasan, dan edit pesanan.",
+    title: "POS Cashier",
+    status: "In progress",
+    summary: "A Laravel and Flutter cashier app that handles down payments, settlements and order edits.",
     stack: ["Laravel", "Flutter", "Blade", "ESC/POS"],
     links: { live: "", repo: "" },
     star: {
       situation:
-        "Outlet menerima pesanan dengan uang muka dan perlu melunasi atau menambah item pada pesanan lama, lengkap dengan struk yang rapi. [Sesuaikan dengan konteks asli proyek.]",
-      task:
-        "Menyediakan struk DP di web dan mobile, mendukung mode pelunasan dan edit pesanan, serta mengatur fitur per outlet.",
+        "Outlets take orders with a down payment, then need to settle them or add items to an existing order, with a clean receipt every time.",
+      task: "Provide down payment receipts on web and mobile, support settling and editing orders, and control features per outlet.",
       action: [
-        "Membuat template struk DP di Blade dengan branding outlet, PPN, pembulatan, dan informasi revisi atau pelunasan.",
-        "Menambahkan mode pelunasan dan mode tambah item ke pesanan lama pada layar POS Flutter, dengan konfigurasi pajak per outlet.",
-        "Membawa struk DP ke aplikasi mobile dengan tampilan bergaya thermal agar sama dengan struk web.",
-        "Merencanakan pencetakan lewat printer Bluetooth ESC/POS dan mengaktifkan fitur per outlet lewat feature flag.",
+        "Built the down payment receipt template in Blade with outlet branding, VAT, rounding, and revision or settlement details.",
+        "Added settlement and add-item modes for existing orders to the Flutter POS screen, with tax settings per outlet.",
+        "Brought the receipt to the mobile app in a thermal style so it matches the web version.",
+        "Planned printing through Bluetooth ESC/POS printers, and used feature flags to enable features per outlet.",
       ],
       result:
-        "Alur DP, pelunasan, dan edit pesanan sudah tertangani dalam satu aplikasi, dan struk mobile mengikuti tampilan struk web. Pencetakan thermal masih dalam pengerjaan. [Tambahkan hasil terukur jika sudah dipakai di outlet.]",
+        "Down payments, settlements and order edits are handled in one app, and mobile receipts match the web ones. Thermal printing is still in progress.",
     },
   },
   {
     slug: "kos-teduh",
     title: "Kos Teduh",
-    status: "Selesai",
-    kind: "Jurnal",
-    summary:
-      "Landing page sewa kos dengan kalkulator biaya yang langsung membuat pesan WhatsApp.",
+    status: "Completed",
+    kind: "Journal",
+    summary: "A boarding house landing page with a cost calculator that writes the WhatsApp message for you.",
     stack: ["Next.js", "React", "JavaScript", "CSS", "JSON-LD"],
     links: {
       live: "https://kos-template-nu.vercel.app",
@@ -146,42 +132,39 @@ export const projects = [
     },
     star: {
       situation:
-        "Calon penghuni kos biasanya bertanya harga, fasilitas, dan ketersediaan kamar satu per satu lewat chat, sehingga pemilik kos menjawab pertanyaan yang sama berulang kali. [Sesuaikan dengan konteks asli proyek.]",
-      task:
-        "Membuat landing page yang cepat dan mudah diubah, yang menampilkan kamar dan harga serta mengarahkan calon penghuni langsung ke WhatsApp dengan pesan yang sudah terisi.",
+        "Prospective tenants usually ask about price, facilities and availability one by one over chat, so owners answer the same questions again and again.",
+      task: "Create a fast, easy-to-edit landing page that shows rooms and prices, then sends prospective tenants to WhatsApp with the message already filled in.",
       action: [
-        "Membangun situs dengan Next.js App Router tanpa library UI tambahan; semua section adalah Server Component.",
-        "Membuat kalkulator biaya sewa (tipe kamar, lama sewa, potongan, deposit) yang menyusun pesan WhatsApp otomatis.",
-        "Menambahkan tombol pesan di tiap kartu kamar dan tombol WhatsApp mengambang di layar mobile.",
-        "Menyusun FAQ dengan elemen details bawaan HTML, tanpa JavaScript.",
-        "Menambahkan data terstruktur JSON-LD LodgingBusiness untuk SEO lokal, dan memusatkan semua konten di satu file data.",
+        "Built the site with the Next.js App Router and no extra UI library; every section is a Server Component.",
+        "Made a rent calculator (room type, length of stay, discount, deposit) that composes the WhatsApp message automatically.",
+        "Added a booking button to each room card and a floating WhatsApp button on mobile.",
+        "Wrote the FAQ with the native HTML details element, without JavaScript.",
+        "Added LodgingBusiness JSON-LD for local SEO and kept all content in a single data file.",
       ],
       result:
-        "Situs sudah online di Vercel. Hanya menu mobile dan kalkulator yang memakai JavaScript klien, tanpa gambar atau script pihak ketiga. [Tambahkan angka, misalnya skor Lighthouse atau jumlah pesan masuk.]",
+        "The site is live on Vercel. Only the mobile menu and the calculator use client-side JavaScript, with no third-party images or scripts.",
     },
   },
   {
     slug: "simple-web-weather",
-    title: "Web Cuaca",
-    status: "Selesai",
-    kind: "Jurnal",
-    summary:
-      "Aplikasi cuaca berbasis OpenWeatherMap dengan pencarian kota dan deteksi lokasi otomatis.",
+    title: "Web Weather",
+    status: "Completed",
+    kind: "Journal",
+    summary: "A weather app powered by OpenWeatherMap, with city search and automatic location detection.",
     stack: ["HTML", "CSS", "JavaScript", "OpenWeatherMap API", "Geolocation API"],
     links: { live: "", repo: "https://github.com/swaa-dot/simple-web-weather" },
     star: {
       situation:
-        "Butuh aplikasi web ringan untuk melihat cuaca terkini, baik untuk lokasi sendiri maupun kota lain, tanpa framework. [Sesuaikan dengan konteks asli proyek.]",
-      task:
-        "Menghubungkan Geocoding API dan Current Weather API dari OpenWeatherMap ke antarmuka yang responsif.",
+        "I wanted a lightweight web app for checking the current weather, both where you are and in other cities, without a framework.",
+      task: "Connect OpenWeatherMap's Geocoding and Current Weather APIs to a responsive interface.",
       action: [
-        "Membuat pencarian berdasarkan nama kota lewat Geocoding API, dengan pilihan lokasi ketika ada beberapa hasil.",
-        "Menambahkan deteksi lokasi otomatis memakai Geolocation API browser.",
-        "Menampilkan suhu dalam Celsius, kelembapan, kecepatan angin, koordinat, dan ikon yang sesuai kode cuaca.",
-        "Menangani status memuat dan pesan galat, serta menyusun tampilan responsif dengan CSS murni.",
+        "Built city search on the Geocoding API, with a location picker when there are several matches.",
+        "Added automatic location detection with the browser's Geolocation API.",
+        "Displayed temperature in Celsius, humidity, wind speed, coordinates and an icon that matches the weather code.",
+        "Handled loading states and error messages, and wrote the responsive layout in plain CSS.",
       ],
       result:
-        "Pengguna bisa melihat cuaca dari nama kota atau posisinya sendiri dalam satu halaman statis tanpa dependensi. [Tambahkan hasil terukur jika ada.]",
+        "Anyone can check the weather by city name or current position on a single static page with no dependencies.",
     },
   },
 ];
@@ -190,38 +173,38 @@ export const skills = [
   { group: "Backend", items: ["Express", "Laravel", "REST API", "Laravel Sanctum", "PostgreSQL"] },
   { group: "Frontend", items: ["Blade", "Tailwind CSS", "Alpine.js", "Vite", "JavaScript", "Next.js"] },
   { group: "Mobile", items: ["Flutter"] },
-  { group: "Alat bantu", items: ["Git", "Postman", "Excel export", "Feature test"] },
+  { group: "Tools", items: ["Git", "Postman", "Excel export", "Feature test"] },
 ];
 
 export const experience = [
   {
-    role: "Software Engineer magang",
+    role: "Software Engineer Intern",
     org: "Kreasi Bali Sasmita",
-    period: "Januari 2026 sampai Juni 2026",
+    period: "January to June 2026",
     points: [
-      "Membangun fitur aplikasi Laravel dan PostgreSQL untuk sistem pelaporan.",
-      "Menyusun antarmuka dengan Blade, Tailwind CSS, dan Alpine.js.",
-      "Menulis feature test dan koleksi Postman untuk endpoint API.",
+      "Built Laravel and PostgreSQL features for a reporting system.",
+      "Put together interfaces with Blade, Tailwind CSS and Alpine.js.",
+      "Wrote feature tests and Postman collections for the API endpoints.",
     ],
   },
 ];
 
 export const education = [
   {
-    role: "Program Studi Software Engineer",
+    role: "Software Engineering Student",
     org: "Institut Teknologi Sains dan Kesehatan RS dr Soepraoen Malang",
-    period: "2023 sampai sekarang",
-    points: ["IPK: 3.8/4.0", "Organisasi: Himpunan Mahasiswa Informatika sebagai anggota divisi PDD"],
+    period: "2023 to present",
+    points: ["Member of the Informatics Student Association, in the publication and documentation division."],
   },
 ];
 
-// Playlist pemutar musik.
-// - Lagu dengan `synth` disintesis langsung di browser (lib/synth.js): bebas hak cipta, tanpa file.
-// - Untuk menambah lagu sendiri, taruh file di public/music/ lalu tambahkan
-//   { title: "Judul", artist: "Nama", src: "/music/nama-file.mp3", license: "CC0" }.
-//   Pakai hanya lagu berlisensi CC0 / domain publik, atau yang izinnya kamu punya.
+// Playlist for the music player.
+// - Tracks with `synth` are synthesised in the browser (lib/synth.js): no files, no copyright issues.
+// - To add your own, put a file in public/music/ and add
+//   { title: "Title", artist: "Name", src: "/music/file.mp3", license: "CC0" }.
+//   Only use CC0 / public domain tracks, or ones you have permission for.
 export const music = [
-  { title: "Orbit", artist: "SW/LAB synth", synth: "orbit", license: "Generatif · bebas hak cipta", note: "ambient · 68 bpm" },
-  { title: "Resonansi", artist: "SW/LAB synth", synth: "resonansi", license: "Generatif · bebas hak cipta", note: "lo-fi · 82 bpm" },
-  { title: "Entropi", artist: "SW/LAB synth", synth: "entropi", license: "Generatif · bebas hak cipta", note: "drone · 96 bpm" },
+  { title: "After School", artist: "Browser synth", synth: "resonansi", license: "Generated live, royalty-free", note: "Lo-fi, 82 bpm" },
+  { title: "Rooftop Wind", artist: "Browser synth", synth: "orbit", license: "Generated live, royalty-free", note: "Ambient, 68 bpm" },
+  { title: "Last Train", artist: "Browser synth", synth: "entropi", license: "Generated live, royalty-free", note: "Drone, 96 bpm" },
 ];

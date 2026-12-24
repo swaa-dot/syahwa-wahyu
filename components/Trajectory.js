@@ -2,73 +2,43 @@
 
 import { useEffect, useRef } from "react";
 
-// Garis lintasan berbentuk gelombang yang tergambar mengikuti gulir,
-// dengan "partikel" di ujungnya.
+// A story line that inks itself in as you scroll, with a star at the tip.
 export default function Trajectory({ children }) {
   const wrap = useRef(null);
-  const path = useRef(null);
-  const dot = useRef(null);
-  const svg = useRef(null);
+  const fill = useRef(null);
+  const star = useRef(null);
 
   useEffect(() => {
     const el = wrap.current;
-    const p = path.current;
-    if (!el || !p) return;
+    if (!el) return;
     let raf = 0;
-    let len = 0;
-    let active = false;
-
-    function build() {
-      if (!svg.current) return;
-      const h = el.offsetHeight;
-      svg.current.setAttribute("viewBox", `0 0 60 ${h}`);
-      svg.current.style.height = `${h}px`;
-      let d = "M30 0";
-      for (let y = 0; y <= h; y += 6) d += ` L${(30 + Math.sin(y / 38) * 18 * Math.exp(-y / (h * 1.4))).toFixed(1)} ${y}`;
-      p.setAttribute("d", d);
-      len = p.getTotalLength();
-      p.style.strokeDasharray = `${len}`;
-    }
-
     function update() {
+      raf = 0;
       const r = el.getBoundingClientRect();
-      const prog = Math.min(Math.max((innerHeight * 0.6 - r.top) / r.height, 0), 1);
-      p.style.strokeDashoffset = `${len * (1 - prog)}`;
-      const pt = p.getPointAtLength(len * prog);
-      if (dot.current) dot.current.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
-      if (active) raf = requestAnimationFrame(update);
+      const p = Math.min(Math.max((innerHeight * 0.6 - r.top) / r.height, 0), 1);
+      fill.current.style.transform = `scaleY(${p})`;
+      star.current.style.transform = `translateY(${p * r.height}px) rotate(${p * 360}deg)`;
     }
-
-    build();
-    update();
-    const ro = new ResizeObserver(() => {
-      build();
-      update();
-    });
-    ro.observe(el);
-    const io = new IntersectionObserver(([e]) => {
-      active = e.isIntersecting;
-      cancelAnimationFrame(raf);
-      if (active) raf = requestAnimationFrame(update);
-    });
-    io.observe(el);
+    const queue = () => (raf ||= requestAnimationFrame(update));
+    queue();
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue, { passive: true });
     return () => {
-      ro.disconnect();
-      io.disconnect();
       cancelAnimationFrame(raf);
+      removeEventListener("scroll", queue);
+      removeEventListener("resize", queue);
     };
   }, []);
 
   return (
     <div className="traj" ref={wrap}>
-      <svg className="traj__svg" ref={svg} aria-hidden="true" preserveAspectRatio="none">
-        <path ref={path} className="traj__path" />
-        <g ref={dot}>
-          <circle r="9" className="traj__halo" />
-          <circle r="4" className="traj__dot" />
-        </g>
-      </svg>
-      <div className="traj__items">{children}</div>
+      <div className="traj__line" aria-hidden="true">
+        <i ref={fill} />
+        <svg ref={star} viewBox="0 0 32 32">
+          <path d="M16 2l3.5 9 9.5-2-6 7.5 6 7.5-9.5-2L16 31l-3.5-9-9.5 2 6-7.5L3 9l9.5 2z" />
+        </svg>
+      </div>
+      <div>{children}</div>
     </div>
   );
 }

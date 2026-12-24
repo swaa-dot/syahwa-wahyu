@@ -1,58 +1,46 @@
-# Portofolio Next.js
+# Syahwa Wahyu | Portfolio
 
-Portofolio bertema laboratorium fisika dengan Next.js (App Router, JavaScript) dan three.js.
-Tanpa library UI atau CSS tambahan; semua animasi ditulis sendiri.
+An anime-styled portfolio built with Next.js (App Router, JavaScript). The hero is the "colour page", with a
+cel-shaded sky and a character on a rooftop. The sections after it read like manga pages.
+No UI, animation or 3D libraries.
 
-## Menjalankan
+## Run it
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build && npm start
+npm run build    # static site in out/
 ```
 
-## Mengisi konten
+## Edit the content
 
-Semua teks ada di `data/site.js`. Cari tanda `[` untuk menemukan placeholder
-(nama perusahaan, kampus, tautan, angka hasil proyek). Ganti juga `site.url`
-dan `site.email`.
+All copy is in `data/site.js`. The site is public, so keep phone numbers, private email addresses, grades and
+credentials out of that file. Each project has a `star` block: `situation`, `task`, `action` (a list) and `result`.
+Cover art for each project is drawn in `components/ProjectArt.js`, keyed by `slug`.
 
-## Menulis proyek dengan STAR
+## What lives where
 
-Tiap proyek di `projects` punya blok `star`:
-
-- `situation`: konteks dan masalah.
-- `task`: tanggung jawabmu.
-- `action`: daftar langkah yang kamu kerjakan sendiri.
-- `result`: dampak. Tulis angka (waktu hemat, jumlah pengguna, error turun) kalau ada.
-
-## Animasi dan komponennya
-
-| Animasi | Komponen |
+| Part | File |
 | --- | --- |
-| Loader (osilator teredam + hitungan persen, tirai keluar) | `components/Loader.js` |
-| Hero 3D: awan partikel gelombang, orbit elektron, grid holografik; mengikuti mouse dan giroskop ponsel (nuansa AR/VR) | `components/HeroScene.js`, `components/Hero.js` |
-| Reveal huruf, teks menyala saat digulir, penghitung angka | `Split.js`, `ScrollWords.js`, `Counter.js` |
-| Hover: kartu pratinjau proyek yang mengikuti kursor, teks bergulir, sapuan latar, kursor crosshair, tombol magnet | `ProjectList.js`, `Cursor.js` |
-| Microinteraction: tombol menu, tab STAR, form dengan label mengambang, getar saat salah, tombol kirim jadi centang, salin email | `Hud.js`, `StarTabs.js`, `ContactForm.js`, `CopyEmail.js` |
-| Neumorphic: sandbox fisika keahlian dengan kenop gravitasi, saklar, dan tombol | `ParticleLab.js` |
-| Lintasan pengalaman yang tergambar saat digulir | `Trajectory.js` |
+| Sky shader, time of day, parallax | `components/HeroSky.js` |
+| City, power lines, rooftop, character | `components/HeroArt.js` |
+| Reveal on scroll, click impact, hover bubble | `components/Effects.js` |
+| Skill playground (gravity, throw, blast) | `components/ParticleLab.js` |
+| Contact form (copies the message, nothing is sent or stored) | `components/ContactForm.js` |
+| Music player and synthesiser | `components/MusicPlayer.js`, `lib/synth.js` |
 
-## Musik
+## Performance
 
-Pemutar di pojok kanan bawah (`components/MusicPlayer.js`) memutar lagu generatif yang
-disintesis langsung di browser oleh `lib/synth.js` (Web Audio API). Karena tidak memakai rekaman
-atau sampel pihak ketiga, lagunya bebas hak cipta dan tidak menambah ukuran situs.
+- The sky is one small WebGL shader with a fixed pixel budget, drawn at up to 25 fps and paused off screen.
+- The physics playground only runs while visible, and the audio engine is downloaded when you press play.
+- Fonts are self-hosted by `next/font`.
+- `prefers-reduced-motion` turns the animations off.
 
-Untuk menambah lagu sendiri, taruh file di `public/music/` lalu tambahkan entri ke `music`
-di `data/site.js`, misalnya `{ title: "Judul", artist: "Nama", src: "/music/lagu.mp3", license: "CC0" }`.
-Pakai hanya lagu berlisensi CC0/domain publik atau yang izinnya kamu punya, dan cantumkan
-atribusinya di `license`.
-## Catatan performa
+## Music
 
-- Scene 3D dan simulasi fisika berhenti saat tidak terlihat di layar atau tab disembunyikan.
-- Font memakai `next/font`, di-host sendiri saat build.
-- `prefers-reduced-motion` dihormati: animasi dimatikan, konten langsung tampil.
+Tracks are generated in the browser. To add your own, put a file in `public/music/` and add an entry to `music` in
+`data/site.js`. Only use CC0 / public domain tracks, or ones you have permission for.
+
 ## Deploy
 
-Push ke GitHub lalu import ke Vercel. Tidak perlu konfigurasi tambahan.
+`npm run build` writes `out/`, which Cloudflare Workers serves as static assets (see `wrangler.jsonc`).

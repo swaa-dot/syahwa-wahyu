@@ -1,48 +1,42 @@
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Archivo, Caveat_Brush } from "next/font/google";
 import Loader from "@/components/Loader";
-import Cursor from "@/components/Cursor";
+import Effects from "@/components/Effects";
 import Hud from "@/components/Hud";
 import MusicPlayer from "@/components/MusicPlayer";
 import { site, navLinks, music } from "@/data/site";
 import "./globals.css";
 
-const sans = Geist({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
-const mono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-mono" });
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-serif",
-});
+// One variable family covers both the wide title lettering and the body text.
+const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font-sans" });
+const brush = Caveat_Brush({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-brush" });
 
 export const metadata = {
-  metadataBase: new URL(site.url),
   title: site.title,
   description: site.description,
   openGraph: {
     title: site.title,
     description: site.description,
-    url: site.url,
     siteName: site.name,
-    locale: "id_ID",
+    locale: "en_US",
     type: "website",
   },
 };
 
-export const viewport = { themeColor: "#0a0b0d" };
+export const viewport = { themeColor: "#1677ff" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
+    <html lang="en" className={`${sans.variable} ${brush.variable}`} suppressHydrationWarning>
       <body>
-        <a href="#utama" className="skip-link">Lompat ke konten</a>
+        <noscript>
+          <style>{`.loader{display:none}html body{overflow:auto!important}[data-reveal],.hero__fade,.split__char{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <a href="#main" className="skip-link">Skip to content</a>
         <Loader />
-        <Cursor />
         <Hud links={navLinks} />
         {children}
         <MusicPlayer tracks={music} />
-        <div className="grain" aria-hidden="true" />
+        <Effects />
       </body>
     </html>
   );

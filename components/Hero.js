@@ -1,48 +1,44 @@
-import HeroScene from "./HeroScene";
-import { SplitChars, SplitLines } from "./Split";
+import HeroSky from "./HeroSky";
+import { City, Wires, Character, Roof } from "./HeroArt";
+import { SplitChars } from "./Split";
 import { site } from "@/data/site";
 
 export default function Hero() {
   const [first, ...rest] = site.name.split(" ");
-  const last = rest.join(" ");
 
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <HeroScene />
+    <section className="hero" data-mood="day" aria-labelledby="hero-title">
+      <div className="hero__stage">
+        <HeroSky />
+        <City />
+        <Wires />
 
-      <div className="hero__meta mono">
-        <span className="hero__fade" style={{ "--d": "0.1s" }}>ψ(x, t) — portofolio</span>
-        <span className="hero__fade" style={{ "--d": "0.2s" }}>Malang, ID · 7.98° S 112.63° E</span>
-        <span className="hero__fade hero__status" style={{ "--d": "0.3s" }}>
-          <i /> Terbuka untuk proyek &amp; kerja
-        </span>
+        <h1 id="hero-title" className="hero__title">
+          <SplitChars text={first} delay={0.1} />
+          <SplitChars text={rest.join(" ")} delay={0.32} className="hero__last" />
+        </h1>
+
+        <Roof />
+        <Character />
+
+        <div className="petals" aria-hidden="true">
+          {Array.from({ length: 14 }, (_, i) => (
+            <i key={i} style={{ "--x": `${(i * 37) % 100}%`, "--t": `${9 + ((i * 5) % 8)}s`, "--w": `${-i * 1.7}s`, "--z": 0.6 + ((i * 3) % 5) / 6 }} />
+          ))}
+        </div>
       </div>
 
-      <h1 id="hero-title" className="hero__title">
-        <span className="hero__line">
-          <SplitChars text={first} delay={0.15} />
-        </span>
-        <span className="hero__line hero__line--right">
-          <em className="hero__eq hero__fade mono" style={{ "--d": "0.9s" }} aria-hidden="true">
-            Δx · Δp ≥ ħ/2
-          </em>
-          <SplitChars text={last} className="serif-i" delay={0.4} />
-        </span>
-      </h1>
-
       <div className="hero__foot">
-        <p className="hero__role">
-          <SplitLines lines={[site.role, "membangun sistem", "yang bergerak."]} delay={0.7} />
+        <p className="hero__role hero__fade" style={{ "--d": "0.6s" }}>
+          {site.role}
         </p>
-        <p className="hero__intro hero__fade" style={{ "--d": "1.1s" }}>
+        <p className="hero__intro hero__fade" style={{ "--d": "0.7s" }}>
           {site.intro}
         </p>
-        <a href="#tentang" className="hero__scroll hero__fade" style={{ "--d": "1.3s" }} data-cursor="gulir">
-          <span className="mono">Gulir</span>
-          <svg viewBox="0 0 24 60" aria-hidden="true">
-            <path d="M12 0 C 2 10, 22 20, 12 30 S 2 50, 12 60" />
-          </svg>
-        </a>
+        <p className="hero__cta hero__fade" style={{ "--d": "0.8s" }}>
+          <a href="#projects" className="btn">See my projects</a>
+          <a href="#contact" className="btn btn--ghost">Contact me</a>
+        </p>
       </div>
     </section>
   );
