@@ -20,12 +20,6 @@ export default function Hero() {
 
         <Roof />
         <Character />
-
-        <div className="petals" aria-hidden="true">
-          {Array.from({ length: 14 }, (_, i) => (
-            <i key={i} style={{ "--x": `${(i * 37) % 100}%`, "--t": `${9 + ((i * 5) % 8)}s`, "--w": `${-i * 1.7}s`, "--z": 0.6 + ((i * 3) % 5) / 6 }} />
-          ))}
-        </div>
       </div>
 
       <div className="hero__foot">

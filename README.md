@@ -29,6 +29,8 @@ Cover art for each project is drawn in `components/ProjectArt.js`, keyed by `slu
 | Contact form (copies the message, nothing is sent or stored) | `components/ContactForm.js` |
 | Music player and synthesiser | `components/MusicPlayer.js`, `lib/synth.js` |
 
+The visual direction and the reasons behind it are in `DESIGN.md`.
+
 ## Performance
 
 - The sky is one small WebGL shader with a fixed pixel budget, drawn at up to 25 fps and paused off screen.

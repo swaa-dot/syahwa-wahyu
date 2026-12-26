@@ -43,7 +43,7 @@ export const about = {
     { label: "Mobile", value: "Flutter" },
     { label: "Languages", value: "Indonesian, English (A2, elementary)" },
   ],
-  // Numbers that count up on scroll. The project count is filled in by About.js.
+  // The project count is filled in by About.js.
   stats: [
     { key: "projects", value: 0, unit: "", label: "Projects written up below" },
     { key: "months", value: 6, unit: "months", label: "Internship at Kreasi Bali Sasmita" },
@@ -123,7 +123,7 @@ export const projects = [
     slug: "kos-teduh",
     title: "Kos Teduh",
     status: "Completed",
-    kind: "Journal",
+    kind: "Project",
     summary: "A boarding house landing page with a cost calculator that writes the WhatsApp message for you.",
     stack: ["Next.js", "React", "JavaScript", "CSS", "JSON-LD"],
     links: {
@@ -149,7 +149,7 @@ export const projects = [
     slug: "simple-web-weather",
     title: "Web Weather",
     status: "Completed",
-    kind: "Journal",
+    kind: "Project",
     summary: "A weather app powered by OpenWeatherMap, with city search and automatic location detection.",
     stack: ["HTML", "CSS", "JavaScript", "OpenWeatherMap API", "Geolocation API"],
     links: { live: "", repo: "https://github.com/swaa-dot/simple-web-weather" },

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 // Page-wide effects:
 // - reveals [data-reveal] elements as they enter the screen (sets data-in, which React never overwrites)
-// - an impact burst wherever you click or tap
+// - an impact burst when you click or tap a control
 // - a small speech bubble beside the mouse, with text from data-cursor
 export default function Effects() {
   const bubble = useRef(null);
@@ -27,6 +27,7 @@ export default function Effects() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     function onClick(e) {
       if (!e.clientX && !e.clientY) return; // keyboard clicks
+      if (!e.target.closest?.("a, button")) return;
       const el = document.createElement("i");
       el.className = "impact";
       el.style.left = `${e.clientX}px`;

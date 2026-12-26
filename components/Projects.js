@@ -6,7 +6,7 @@ export default function Projects() {
   return (
     <section id="projects" className="section projects">
       <SectionHead index="2" title="Episodes" note="selected projects" />
-      <p className="section__lead" data-reveal>
+      <p className="section__lead">
         Every project is told as a short story: the situation, my task, the action I took and the result. Open an
         episode to read it.
       </p>
