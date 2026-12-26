@@ -26,6 +26,8 @@ export default function Hud({ links }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", open);
+    // Keep Tab from reaching the page hidden behind the menu.
+    document.querySelectorAll("#main, .footer, .index").forEach((el) => (el.inert = open));
     if (!open) return;
     const onKey = (e) => {
       if (e.key !== "Escape") return;

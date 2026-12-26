@@ -224,9 +224,11 @@ export default function ParticleLab({ skills }) {
     const up = () => {
       el.removeEventListener("pointermove", set);
       el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
     };
     el.addEventListener("pointermove", set);
     el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
   }
   function knobKey(e) {
     const delta = { ArrowRight: 15, ArrowUp: -15, ArrowLeft: -15, ArrowDown: 15 }[e.key];

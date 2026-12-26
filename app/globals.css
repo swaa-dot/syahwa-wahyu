@@ -59,7 +59,8 @@ button {
 ul, ol { list-style: none; margin: 0; padding: 0; }
 h1, h2, h3, p, dl, dd { margin: 0; }
 ::selection { background: var(--sun); color: var(--ink); }
-:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+/* Two tones, so the ring shows on paper, sky, sun and ink alike */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; box-shadow: 0 0 0 6px var(--sun); }
 
 .brush { font-family: var(--font-brush), cursive; }
 
@@ -274,7 +275,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   display: grid;
   justify-items: end;
 }
-.index a { display: flex; align-items: center; gap: 8px; padding: 7px 4px; }
+.index a { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 4px; }
 .index i {
   width: 14px;
   height: 14px;
@@ -431,30 +432,11 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   border: var(--bw) solid var(--ink);
   background: var(--paper);
 }
-.moods button { min-width: 58px; height: 42px; padding: 0 12px; font-size: 15px; font-weight: 600; }
+.moods button { min-width: 58px; height: 44px; padding: 0 12px; font-size: 15px; font-weight: 600; }
 .moods button + button { border-left: 2px solid var(--ink); }
 .moods [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
-.petals { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.petals i {
-  position: absolute;
-  left: var(--x);
-  top: -20px;
-  width: 15px;
-  height: 11px;
-  scale: var(--z);
-  background: #ffc2d8;
-  border-radius: 100% 0 100% 30%;
-  animation: petal var(--t) linear var(--w) infinite;
-}
-.petals i:nth-child(3n) { background: #fff; }
-@keyframes petal {
-  25% { transform: translate3d(9vw, 27vh, 0) rotate(160deg) rotateX(60deg); }
-  50% { transform: translate3d(14vw, 55vh, 0) rotate(250deg) rotateX(-20deg); }
-  75% { transform: translate3d(25vw, 82vh, 0) rotate(420deg) rotateX(70deg); }
-  100% { transform: translate3d(32vw, 112vh, 0) rotate(560deg); }
-}
-.is-offscreen .petals i,
+.is-paused .hero__hair,
 .is-offscreen .hero__hair { animation-play-state: paused; }
 
 /* ============================================================
@@ -545,10 +527,24 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .ep__toggle::after { content: ""; position: absolute; inset: 0; margin: auto; width: 20px; height: 4px; background: var(--paper); transition: transform 0.35s var(--ease); }
 .ep__toggle::after { transform: rotate(90deg); }
 .ep--open .ep__toggle::after { transform: none; }
-.ep__btn:focus-visible { outline-offset: -8px; }
+
+/* The first project leads, so it gets the bigger panel */
+@media (min-width: 821px) {
+  .ep:first-child .ep__btn { grid-template-columns: 48% minmax(0, 1fr) auto; }
+  .ep:first-child .ep__art { height: 380px; }
+  .ep:first-child .ep__title { font-size: clamp(40px, 6vw, 84px); }
+}
+
+button:not(.btn, .ep__btn):active { translate: 0 2px; }
 
 @media (hover: hover) {
   .btn:hover { transform: skewX(-8deg) translateY(-3px); }
+  .hud__brand:hover { transform: skewX(-8deg) translateY(-2px); }
+  .moods button:not([aria-pressed="true"]):hover,
+  .chip:not([aria-pressed="true"]):hover,
+  .star__tab:not([aria-selected="true"]):hover { background: var(--mist); text-decoration: underline; text-underline-offset: 4px; }
+  .switch:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .footer a:hover { color: var(--sun); text-decoration-thickness: 3px; }
   .ep__btn:hover .ep__art svg { transform: scale(1.07); }
   .ep__btn:hover .ep__toggle { background: var(--red); transform: skewX(-8deg) scale(1.12); }
 }
@@ -574,7 +570,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 
 /* ---------- Skills ---------- */
 
-.skills { background: radial-gradient(circle, #0f69ea 2px, transparent 2.5px) 0 0 / 11px 11px, var(--sky); }
+.skills { background: radial-gradient(circle, #0a50c4 2px, transparent 2.5px) 0 0 / 11px 11px, var(--sky-deep); }
 .skills .shead__title { color: var(--paper); }
 .skills .shead__note { color: var(--sun); }
 .skills .section__lead { color: var(--paper); font-weight: 600; }
@@ -599,7 +595,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   justify-content: center;
   border: var(--bw) solid var(--ink);
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 24%, #fff 0 9%, transparent 10%), radial-gradient(circle at 38% 34%, var(--c) 62%, color-mix(in srgb, var(--c), var(--ink) 22%) 63%);
+  background: radial-gradient(circle at 30% 24%, #fff 0 9%, transparent 10%), radial-gradient(circle at 38% 34%, var(--c) 62%, color-mix(in srgb, var(--c), var(--ink) 6%) 63%);
   font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
@@ -776,7 +772,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   .hero__rail { height: 72px; }
   .hero__char { right: 6vw; bottom: -10px; height: min(100% - 205px, 460px); }
   body:has(.hero:not(.is-offscreen)) .player:not(.player--on) { opacity: 0; visibility: hidden; transition: none; }
-  .petals i:nth-child(n + 9) { display: none; }
 
   .about__grid,
   .contact__grid,
@@ -844,5 +839,5 @@ h1, h2, h3, p, dl, dd { margin: 0; }
     transition-duration: 0.001ms !important;
     transition-delay: 0s !important;
   }
-  .petals, .boom { display: none; }
+  .moods__pause, .boom { display: none; }
 }

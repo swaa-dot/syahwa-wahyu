@@ -21,7 +21,7 @@ export default function Loader() {
     }
 
     let live = true;
-    const min = new Promise((r) => setTimeout(r, reduce ? 0 : 750));
+    const min = new Promise((r) => setTimeout(r, reduce ? 0 : 300));
     Promise.all([min, document.fonts?.ready]).then(() => live && finish());
     // Never hold the page hostage to a slow font.
     const safety = setTimeout(finish, 2000);

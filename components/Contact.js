@@ -9,12 +9,12 @@ export default function Contact() {
 
       <div className="contact__grid">
         <div>
-          <p className="contact__big" data-reveal>
+          <p className="contact__big">
             Have a system that needs building? Tell me about it.
           </p>
           <ul className="socials">
             {contactLinks.filter((s) => site.links[s.key]).map((s) => (
-              <li key={s.key} data-reveal>
+              <li key={s.key}>
                 <a href={site.links[s.key]} target="_blank" rel="noopener noreferrer" className="social" data-cursor="Open">
                   {s.label}
                   <svg viewBox="0 0 24 24" aria-hidden="true">

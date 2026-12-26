@@ -103,12 +103,21 @@ export default function HeroSky() {
   const target = useRef("day");
   const redraw = useRef(null);
   const [mood, setMood] = useState("day");
+  const [paused, setPaused] = useState(false);
+  const still = useRef(false);
 
   function change(next) {
     setMood(next);
     target.current = next;
     canvas.current.closest(".hero").dataset.mood = next;
     redraw.current?.();
+  }
+
+  // Stops the clouds here and the character's hair in CSS.
+  function togglePause() {
+    still.current = !paused;
+    setPaused(still.current);
+    canvas.current.closest(".hero").classList.toggle("is-paused", still.current);
   }
 
   useEffect(() => {
@@ -131,7 +140,7 @@ export default function HeroSky() {
       removeEventListener("scroll", onScroll);
     };
 
-    // Tells CSS when the hero is gone (pauses petals, shows the player on phones).
+    // Tells CSS when the hero is gone (pauses the hair, shows the player on phones).
     let onVisible = () => {};
     const io = new IntersectionObserver(([e]) => {
       hero.classList.toggle("is-offscreen", !e.isIntersecting);
@@ -205,9 +214,9 @@ export default function HeroSky() {
     function loop(t) {
       raf = requestAnimationFrame(loop);
       if (t - last < 40) return;
-      time += Math.min(t - last, 100) / 1000;
+      if (!still.current) time += Math.min(t - last, 100) / 1000;
       last = t;
-      draw(false);
+      if (!still.current) draw(false);
     }
     const ro = new ResizeObserver(resize);
     ro.observe(el);
@@ -216,7 +225,7 @@ export default function HeroSky() {
       if (visible && !reduce) raf = requestAnimationFrame(loop);
     };
     onVisible(!hero.classList.contains("is-offscreen"));
-    redraw.current = () => reduce && draw(true);
+    redraw.current = () => (reduce || still.current) && draw(true);
 
     const onPointer = (e) => {
       look.tx = (e.clientX / innerWidth) * 2 - 1;
@@ -237,12 +246,16 @@ export default function HeroSky() {
   return (
     <>
       <canvas className="hero__sky" ref={canvas} aria-hidden="true" />
-      <div className="moods hero__fade" role="group" aria-label="Time of day">
+      <div className="moods hero__fade" role="group" aria-label="Sky">
         {Object.keys(MOODS).map((m) => (
           <button key={m} type="button" aria-pressed={mood === m} onClick={() => change(m)}>
             {m[0].toUpperCase() + m.slice(1)}
           </button>
         ))}
+        <button type="button" className="moods__pause" onClick={togglePause}>
+          {paused ? "Play" : "Pause"}
+          <span className="sr-only"> sky animation</span>
+        </button>
       </div>
     </>
   );
