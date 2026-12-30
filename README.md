@@ -25,6 +25,7 @@ Cover art for each project is drawn in `components/ProjectArt.js`, keyed by `slu
 | Sky shader, time of day, parallax | `components/HeroSky.js` |
 | City, power lines, rooftop, character | `components/HeroArt.js` |
 | Reveal on scroll, click impact, hover bubble | `components/Effects.js` |
+| 3D stack that builds up while scrolling | `components/BuildStory.js` |
 | Skill playground (gravity, throw, blast) | `components/ParticleLab.js` |
 | Contact form (copies the message, nothing is sent or stored) | `components/ContactForm.js` |
 | Music player and synthesiser | `components/MusicPlayer.js`, `lib/synth.js` |
