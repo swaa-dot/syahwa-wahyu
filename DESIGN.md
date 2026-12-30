@@ -2,7 +2,7 @@
 
 Reading this as: a personal portfolio for recruiters and clients, in an anime / manga style.
 
-Dial: ENERGY 3 / RHYTHM 3 / MOTION 2
+Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 
 ## Decisions and their reasons
 
@@ -21,6 +21,12 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 2
 
 ## Motion
 
+- Scrolling always moves the page at its normal speed. Nothing opens or changes page by itself.
+- The 3D stack explains the build order (schema, endpoint, screen): each step puts its layer on. It stays beside the
+  text, turns by dragging or with a button, and its numbers jump to their step.
+- The city and the character answer the mouse, so the hero reads as layers with depth. The name's letters lift on hover.
+- Project covers lean towards the mouse to show that the panel can be opened.
+- Tab content arrives in reading order, which confirms that the tab changed.
 - Section heads, projects, the playground and timeline entries reveal once. Body text does not move.
 - Only the sky and the character's hair loop, and the Pause button in the hero stops both.
 - The impact burst confirms a click on a control. It does not fire on empty space.

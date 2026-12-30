@@ -51,6 +51,25 @@ export const about = {
   ],
 };
 
+// The layers of the 3D stack (components/BuildStory.js), bottom to top. Each one has a drawing in that file.
+export const flow = [
+  {
+    step: "Schema",
+    tool: "PostgreSQL",
+    text: "The tables come first. In Blue Cycle Gas that included making sign-in work with UUID primary keys.",
+  },
+  {
+    step: "Endpoint",
+    tool: "Laravel",
+    text: "Then the API, with one consistent response format, feature tests and a Postman collection to check it.",
+  },
+  {
+    step: "Screen",
+    tool: "Blade, Tailwind CSS, Alpine.js",
+    text: "Last, the part people use: tables they can sort and filter, report exports and receipts.",
+  },
+];
+
 // Each project follows STAR:
 // situation = the context, task = my responsibility,
 // action = the steps I took (a list), result = the outcome.

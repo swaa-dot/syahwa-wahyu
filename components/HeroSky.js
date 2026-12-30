@@ -230,9 +230,11 @@ export default function HeroSky() {
     const onPointer = (e) => {
       look.tx = (e.clientX / innerWidth) * 2 - 1;
       look.ty = 1 - (e.clientY / innerHeight) * 2;
+      // The city and the character follow in CSS.
+      if (scrollY < innerHeight) hero.style.setProperty("--mx", look.tx.toFixed(3));
     };
     const mouse = matchMedia("(pointer: fine)").matches;
-    if (mouse) addEventListener("pointermove", onPointer, { passive: true });
+    if (mouse && !reduce) addEventListener("pointermove", onPointer, { passive: true });
 
     return () => {
       stopBasics();

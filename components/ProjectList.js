@@ -4,6 +4,13 @@ import { useState } from "react";
 import StarTabs from "./StarTabs";
 import ProjectArt from "./ProjectArt";
 
+// The cover art leans towards the mouse (see .ep__art svg).
+function lean(e) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--px", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+  e.currentTarget.style.setProperty("--py", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+}
+
 export default function ProjectList({ projects }) {
   const [open, setOpen] = useState(-1);
 
@@ -20,6 +27,7 @@ export default function ProjectList({ projects }) {
                 className="ep__btn"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
+                onPointerMove={lean}
                 onClick={() => setOpen(isOpen ? -1 : i)}
                 data-cursor={isOpen ? "Close" : "Read it"}
               >
