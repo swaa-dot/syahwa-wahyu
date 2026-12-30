@@ -17,7 +17,7 @@ export default function ContactForm({ profile }) {
     const msg = String(data.get("message") || "").trim();
     const next = {};
     if (!name) next.name = "Enter your name";
-    if (msg.length < 10) next.message = "Write at least 10 characters";
+    if (msg.length < 1) next.message = "Write at least 1 characters";
     setErrors(next);
     const el = form.current;
     if (Object.keys(next).length) {
